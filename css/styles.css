@@ -26,6 +26,7 @@ button, input, select { font: inherit; }
 #nav { position: absolute; top: 0; left: 0; display: flex; width: 100%; align-items: center; justify-content: center; margin-top: 20px; }
 #nav a, .cta2 { display: flex; width: 90px; height: 50px; align-items: center; justify-content: center; box-sizing: border-box; padding: 13px 8px; border-radius: 50%; color: var(--fontColor); background: var(--navBgOrange); font-family: var(--helveticaBlack); font-size: 1.1em; line-height: .8em; text-align: center; }
 #nav a:hover, .cta2:hover { color: var(--navBgOrange); background: var(--fontColor); }
+#nav a.is-disabled { opacity: .42; pointer-events: none; cursor: not-allowed; }
 #nav a + a { margin-left: 5vw; }
 #nav a span { display: inline-block; margin-top: 5px; }
 
