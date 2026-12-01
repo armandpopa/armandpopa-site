@@ -21,7 +21,7 @@ button, input, select { font: inherit; }
 #container { position: absolute; top: 0; left: 0; display: flex; width: 100%; min-height: 100%; align-items: center; justify-content: center; overflow-x: hidden; }
 #wrapper { position: relative; width: 100%; min-height: 100vh; }
 #content { margin-top: 110px; text-align: center; }
-#logo { position: absolute; top: -12vh; left: 50%; display: block; width: calc(100% - 32px); max-width: 1150px; padding: 0 5px; transform: translateX(-50%); text-align: center; }
+#logo { position: absolute; top: -12vh; left: 50%; display: block; width: calc(100% - 32px); max-width: 1150px; padding: 0 5px; transform: translateX(-50%); text-align: center; pointer-events: none; }
 #logo img { display: block; width: min(95vw, 1100px); max-width: 100%; max-height: 62vh; height: auto; margin: auto; object-fit: contain; object-position: center; }
 #nav { position: absolute; top: 0; left: 0; display: flex; width: 100%; align-items: center; justify-content: center; margin-top: 20px; }
 #nav a, .cta2 { display: flex; width: 90px; height: 50px; align-items: center; justify-content: center; box-sizing: border-box; padding: 13px 8px; border-radius: 50%; color: var(--fontColor); background: var(--navBgOrange); font-family: var(--helveticaBlack); font-size: 1.1em; line-height: .8em; text-align: center; }
