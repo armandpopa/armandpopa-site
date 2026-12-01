@@ -1,11 +1,24 @@
 const footer = document.querySelector("#footer");
 const pages = [...document.querySelectorAll(".page")];
+let bandsintownWidgetRequested = false;
+
+function loadBandsintownWidget() {
+  if (bandsintownWidgetRequested) return;
+  bandsintownWidgetRequested = true;
+
+  const script = document.createElement("script");
+  script.charset = "utf-8";
+  script.src = "https://widgetv3.bandsintown.com/main.min.js";
+  script.referrerPolicy = "no-referrer";
+  document.body.append(script);
+}
 
 function showPage(id) {
   const page = document.querySelector(`#${id}`);
   if (!page) return;
   page.classList.add("open");
   footer.classList.add("fixed");
+  if (id === "tour") loadBandsintownWidget();
 }
 
 function hidePage(page) {

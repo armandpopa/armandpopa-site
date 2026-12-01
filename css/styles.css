@@ -49,6 +49,9 @@ button, input, select { font: inherit; }
 .page .popup h2 { margin: 5px 0; font-size: 7.1vmin; line-height: 6vw; text-align: center; }
 .popup.center-align { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .popup.space-evenly { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; }
+#tour .popup { width: min(94vw, 900px); height: min(80vh, 740px); max-height: calc(100vh - 32px); align-items: stretch; justify-content: flex-start; gap: 14px; padding: 24px clamp(18px, 4vw, 32px); }
+#tour .popup h2 { flex: 0 0 auto; margin: 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.05; }
+#tour .bit-widget-initializer { display: block; width: 100%; min-width: 0; text-align: left; }
 .tour-message { font-family: var(--siteFont); text-transform: none; }
 
 #music { text-align: center; }
@@ -73,6 +76,8 @@ button, input, select { font: inherit; }
   #nav { top: 0; left: 0; width: 100%; margin-top: 0; padding: 20px 10px 0; }
   #content { margin-top: 0; }
   .page .popup { height: 40vh; }
+  #tour .popup { height: min(80vh, 760px); max-height: calc(100vh - 24px); padding: 18px 14px; }
+  #tour .popup h2 { font-size: clamp(26px, 7vw, 36px); }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
