@@ -1,113 +1,91 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
-<head>
-  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-  <meta http-equiv="Content-Style-Type" content="text/css">
-  <title></title>
-  <meta name="Generator" content="Cocoa HTML Writer">
-  <meta name="CocoaVersion" content="2487.7">
-  <style type="text/css">
-    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
-    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
-  </style>
-</head>
-<body>
-<p class="p1">&lt;!DOCTYPE html&gt;</p>
-<p class="p1">&lt;html lang="en"&gt;</p>
-<p class="p1">&lt;head&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0" /&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Armand Popa&lt;/title&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>* {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>box-sizing: border-box;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>body, html {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-family: Arial, sans-serif;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>overflow: hidden;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.video-bg {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>object-fit: cover;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: -1;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.overlay {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: fixed;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>top: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>left: 0;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>width: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100%;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: rgba(0, 0, 0, 0.6);</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 0;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.content {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>position: relative;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>z-index: 1;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>height: 100vh;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: flex;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>flex-direction: column;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>align-items: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>justify-content: center;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-align: center;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>h1 {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-size: 3em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin-bottom: 20px;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.buttons a {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>display: inline-block;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>margin: 10px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>padding: 12px 24px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: white;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: black;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>text-decoration: none;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>border-radius: 30px;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>font-weight: bold;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>transition: 0.3s;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>.buttons a:hover {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>background: #ff3c3c;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>color: white;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p2"><br></p>
-<p class="p1"><span class="Apple-converted-space">    </span>@media (max-width: 768px) {</p>
-<p class="p1"><span class="Apple-converted-space">      </span>h1 {</p>
-<p class="p1"><span class="Apple-converted-space">        </span>font-size: 2em;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>}</p>
-<p class="p1"><span class="Apple-converted-space">    </span>}</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
-<p class="p1">&lt;/head&gt;</p>
-<p class="p1">&lt;body&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;video autoplay muted loop class="video-bg"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;source src="https://www.videvo.net/videvo_files/converted/2021_08/preview/210715_01_Drone_4k_019.mp465341.webm" type="video/webm"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;source src="https://www.videvo.net/videvo_files/converted/2021_08/preview/210715_01_Drone_4k_019.mp465341.mp4" type="video/mp4"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>Your browser does not support HTML5 video.</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/video&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="overlay"&gt;&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="content"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;Armand Popa&lt;/h1&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="buttons"&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://open.spotify.com/artist/5wefEmity2Po5dVnzYzvCE?si=UBSOZUERQQGoKlv3RD7ypw" target="_blank"&gt;Spotify&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://www.instagram.com/armandpopa/" target="_blank"&gt;Instagram&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">      </span>&lt;a href="https://www.youtube.com/@armandpopa13" target="_blank"&gt;YouTube&lt;/a&gt;</p>
-<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
-<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
-<p class="p1">&lt;/body&gt;</p>
-<p class="p1">&lt;/html&gt;</p>
-</body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, minimum-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <title>Armand Popa</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div id="background" aria-hidden="true"></div>
+
+    <div id="container">
+      <div id="wrapper">
+        <main id="content">
+          <nav id="nav" aria-label="Main navigation">
+            <a href="#"><span>Shop</span></a>
+            <a href="#tour" data-popup="tour"><span>Tour</span></a>
+            <a href="#signup" data-popup="signup"><span>Sign Up</span></a>
+            <a href="#music" data-popup="music"><span>Music</span></a>
+          </nav>
+          <a id="logo" href="#" aria-label="Armand Popa home"><span>ARMAND<br />POPA</span></a>
+        </main>
+
+        <section id="presave" aria-label="Latest release">
+          <strong class="title">Fuzz Panic Deluxe</strong>
+          <span>Out Now</span>
+          <a href="https://open.spotify.com/artist/5wefEmity2Po5dVnzYzvCE" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta2 small-text">Listen</a>
+        </section>
+      </div>
+
+      <footer id="footer">
+        © <span id="year"></span> Armand Popa<br />
+        <a href="#terms">Terms and Conditions</a>|
+        <a href="#privacy">Privacy Policy</a>|
+        <a href="#privacy">How We Use Your Data</a>|
+        <a href="#privacy">Do Not Sell My Personal Information</a>|
+        <a href="#privacy">Your California Privacy Rights</a>|
+        <a href="mailto:hello@armandpopa.com">Send Feedback</a>
+      </footer>
+    </div>
+
+    <section id="music" class="page" aria-label="Music">
+      <button class="underlay" type="button" aria-label="Close music"></button>
+      <div class="popup music-popup">
+        <a href="https://open.spotify.com/artist/5wefEmity2Po5dVnzYzvCE" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta x-large helveticaBlack">Listen to Fuzz Panic Deluxe</a>
+        <div class="music-cover" aria-label="Fuzz Panic Deluxe">
+          <span>Fuzz Panic<br />Deluxe</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tour" class="page" aria-label="Tour dates">
+      <button class="underlay" type="button" aria-label="Close tour dates"></button>
+      <div class="popup center-align">
+        <h2 class="helveticaBlack">Armand Popa Tour</h2>
+        <p class="tour-message">Tour dates coming soon</p>
+      </div>
+    </section>
+
+    <section id="signup" class="page" aria-label="Sign up">
+      <button class="underlay" type="button" aria-label="Close sign up"></button>
+      <div class="popup space-evenly">
+        <h2 class="helveticaBlack">Sign Up</h2>
+        <div id="form-div">
+          <div id="thankyou">Thank You</div>
+          <form id="signup-form">
+            <div class="form-group">
+              <label class="sr-only" for="email">Email Address</label>
+              <input id="email" name="email" type="email" placeholder="Email Address" required />
+            </div>
+            <div class="form-group">
+              <label class="sr-only" for="country">Country</label>
+              <select id="country" name="country" required>
+                <option value="">Select Your Country/Region</option>
+                <option>Romania</option><option>United States</option><option>United Kingdom</option><option>Australia</option><option>Canada</option><option>France</option><option>Germany</option><option>Other</option>
+              </select>
+            </div>
+            <p class="legal">By submitting, you agree to receive email communications from Armand Popa.</p>
+            <button type="submit" id="submit">Submit</button>
+          </form>
+          <div class="external">
+            <a href="https://www.instagram.com/armandpopa/" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta2">Instagram</a>
+            <a href="https://www.youtube.com/@armandpopa13" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta2 small-text">YouTube</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </body>
 </html>
