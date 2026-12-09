@@ -10,6 +10,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .scroll-gallery { position: fixed; z-index: 0; inset: 0; overflow: hidden; background: var(--black); pointer-events: none; }
 .scroll-gallery img, .scroll-gallery video { position: absolute; inset: 0; display: none; width: 100%; height: 100%; object-fit: cover; object-position: center; }
 .scroll-gallery video[data-gallery-image="release"] { inset: -17% auto auto -17%; width: 134%; height: 134%; }
+.scroll-gallery img[data-gallery-image="stores"] { filter: grayscale(1); }
+.scroll-gallery img[data-gallery-image="live"] { object-position: center 70%; filter: contrast(1.15); }
 .page-content, .site-footer { position: relative; z-index: 1; }
 
 .site-header { position: absolute; z-index: 5; top: 0; left: 0; display: flex; width: 100%; min-height: 82px; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(22px, 5vw, 78px); color: var(--red); }
@@ -29,20 +31,22 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .eyebrow { margin: 0 0 12px; color: var(--red); font: 700 12px/1 var(--condensed); letter-spacing: .2em; text-transform: uppercase; }
 .hero h1 { margin: 0; color: var(--red); font: 900 clamp(48px, 10vw, 128px)/.86 var(--condensed); letter-spacing: .015em; text-transform: uppercase; text-shadow: 0 2px 22px rgb(0 0 0 / 72%); }
 .release-state { margin: 16px 0 20px; color: var(--red); font: 700 12px/1 var(--condensed); letter-spacing: .18em; text-transform: uppercase; }
-.listen-button, .store-link { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 28px; border: 1px solid var(--red); border-radius: 999px; color: var(--black); background: var(--red); font: 700 11px/1 var(--condensed); letter-spacing: .18em; text-transform: uppercase; transition: background 150ms ease, color 150ms ease; }
-.listen-button:hover, .store-link:hover { color: var(--red); background: var(--black); }
+.listen-button, .store-link { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; padding: 0 28px; border: 2px solid var(--red); border-radius: 999px; color: var(--red); background: transparent; font: 700 11px/1 var(--condensed); letter-spacing: .18em; text-align: center; text-transform: uppercase; transition: border-color 150ms ease, color 150ms ease; }
+.listen-button:hover { border-color: var(--red); color: var(--black); background: var(--red); }
+.store-link:hover { border-color: var(--red); color: var(--black); background: var(--red); }
 
 .store-section { position: relative; display: grid; width: 100%; height: 100svh; min-height: 100svh; overflow: hidden; place-items: center; background: transparent; isolation: isolate; }
 .store-content { z-index: 1; padding: 30px; text-align: center; }
 .store-section h2 { margin: 0 0 34px; color: var(--red); font: 900 clamp(60px, 12vw, 150px)/.84 var(--condensed); letter-spacing: .025em; text-transform: uppercase; text-shadow: 0 2px 18px rgb(0 0 0 / 75%); }
 
-.live-section { display: grid; min-height: 100svh; align-content: center; color: var(--red); background: transparent; }
-.live-heading { z-index: 1; padding: 25px; text-align: center; }
+.live-section { display: grid; grid-template-rows: minmax(250px, 50svh) minmax(50svh, auto); min-height: 100svh; align-content: start; color: var(--red); background: transparent; }
+.live-heading { z-index: 1; display: grid; place-items: center; padding: 25px; text-align: center; }
 .live-heading .eyebrow { margin-bottom: 18px; }
-.live-heading h2 { margin: 0; color: var(--red); font: 900 clamp(54px, 11vw, 132px)/.86 var(--condensed); letter-spacing: .02em; text-shadow: 0 2px 22px rgb(0 0 0 / 90%); text-transform: uppercase; }
-.live-list { width: min(1080px, 92vw); margin: 0 auto; padding: clamp(34px, 6vw, 76px) 0 clamp(58px, 8vw, 100px); color: var(--red); background: transparent; text-align: center; text-shadow: 0 1px 5px rgb(0 0 0 / 90%); }
+.live-heading h2 { margin: 0; color: var(--red); font: 900 clamp(44px, 8vw, 108px)/.86 var(--condensed); letter-spacing: .02em; text-shadow: 0 2px 22px rgb(0 0 0 / 90%); text-transform: uppercase; }
+.live-list { display: grid; min-height: 50svh; align-content: center; width: 100%; margin: 0; padding: clamp(24px, 4vw, 48px) 20px; color: var(--red); background: transparent; text-align: center; text-shadow: 0 1px 5px rgb(0 0 0 / 90%); }
+.live-details { width: min(920px, 92vw); margin: 0 auto; padding: clamp(18px, 3vw, 34px); border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 5px rgb(0 0 0 / 90%); }
 .bit-widget-initializer { display: block; width: 100%; min-width: 0; color: var(--red); text-align: center; }
-.bandsintown-link { display: inline-block; margin-top: 26px; padding-bottom: 4px; border-bottom: 1px solid var(--red); color: var(--red); font: 700 11px/1 var(--condensed); letter-spacing: .16em; text-transform: uppercase; }
+.bandsintown-link { display: inline-block; margin-top: 22px; padding-bottom: 4px; border-bottom: 1px solid var(--red); color: var(--red); font: 700 11px/1 var(--condensed); letter-spacing: .16em; text-transform: uppercase; }
 .bandsintown-link:hover { color: #fff; border-color: #fff; }
 
 .site-footer { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; padding: 18px clamp(22px, 5vw, 78px); color: var(--red); background: var(--black); font: 700 10px/1.2 var(--condensed); letter-spacing: .14em; text-transform: uppercase; }
@@ -71,7 +75,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   .hero h1 { font-size: clamp(52px, 13vw, 90px); }
   .store-section { min-height: 100svh; }
   .store-section h2 { font-size: clamp(62px, 16vw, 110px); }
-  .live-list { width: 94vw; padding: 30px 0 60px; }
+  .live-list { width: 100%; min-height: 50svh; padding: 24px 16px; }
   .site-footer { align-items: flex-start; flex-direction: column; padding: 22px; }
   .newsletter-form { grid-template-columns: 1fr; }
   .newsletter-form button { min-height: 42px; }
