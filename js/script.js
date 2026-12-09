@@ -1,53 +1,117 @@
-const footer = document.querySelector("#footer");
-const pages = [...document.querySelectorAll(".page")];
-let bandsintownWidgetRequested = false;
+const newsletterDialog = document.querySelector("#newsletter-modal");
+const newsletterClose = newsletterDialog.querySelector("[data-newsletter-close]");
+let lastNewsletterTrigger = null;
 
-function loadBandsintownWidget() {
-  if (bandsintownWidgetRequested) return;
-  bandsintownWidgetRequested = true;
-
-  const script = document.createElement("script");
-  script.charset = "utf-8";
-  script.src = "https://widgetv3.bandsintown.com/main.min.js";
-  script.referrerPolicy = "no-referrer";
-  document.body.append(script);
+function openNewsletter(trigger = null) {
+  if (newsletterDialog.open) return;
+  lastNewsletterTrigger = trigger;
+  newsletterDialog.showModal();
+  newsletterClose.focus();
 }
 
-function showPage(id) {
-  const page = document.querySelector(`#${id}`);
-  if (!page) return;
-  page.classList.add("open");
-  footer.classList.add("fixed");
-  if (id === "tour") loadBandsintownWidget();
+function closeNewsletter() {
+  if (newsletterDialog.open) newsletterDialog.close();
 }
 
-function hidePage(page) {
-  page.classList.remove("open");
-  if (!pages.some((item) => item.classList.contains("open"))) {
-    footer.classList.remove("fixed");
+document.querySelectorAll("[data-newsletter-open]").forEach((button) => {
+  button.addEventListener("click", () => openNewsletter(button));
+});
+
+newsletterClose.addEventListener("click", closeNewsletter);
+newsletterDialog.addEventListener("click", (event) => {
+  if (event.target === newsletterDialog) closeNewsletter();
+});
+
+newsletterDialog.addEventListener("close", () => {
+  try {
+    sessionStorage.setItem("armand-pop-newsletter-dismissed", "1");
+  } catch {
+    // The dialog still works when browser storage is unavailable.
+  }
+  if (lastNewsletterTrigger?.isConnected) lastNewsletterTrigger.focus();
+});
+
+function shouldShowNewsletter() {
+  try {
+    return sessionStorage.getItem("armand-pop-newsletter-dismissed") !== "1";
+  } catch {
+    return true;
   }
 }
 
-document.querySelectorAll("[data-popup]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    showPage(link.dataset.popup);
-  });
-});
-
-document.querySelectorAll(".page .underlay").forEach((underlay) => {
-  underlay.addEventListener("click", () => hidePage(underlay.closest(".page")));
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") pages.forEach(hidePage);
-});
-
-if (window.location.hash === "#tour") showPage("tour");
+if (shouldShowNewsletter()) window.setTimeout(() => openNewsletter(), 900);
 document.querySelector("#year").textContent = new Date().getFullYear();
 
-document.querySelector("#signup-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  document.querySelector("#thankyou").style.display = "block";
-  event.currentTarget.hidden = true;
-});
+const sectionLinks = [...document.querySelectorAll(".section-nav a")];
+const sectionVisibility = new Map();
+const galleryImages = [...document.querySelectorAll("[data-gallery-image]")];
+const galleryScreens = sectionLinks
+  .map((link) => document.querySelector(link.hash))
+  .filter(Boolean);
+
+function updateGalleryForScroll() {
+  const scrollPosition = window.scrollY;
+  const documentTop = (screen) => screen.getBoundingClientRect().top + scrollPosition;
+  let screenIndex = galleryScreens.findIndex((screen, index) => {
+    const nextScreen = galleryScreens[index + 1];
+    return nextScreen && scrollPosition < documentTop(nextScreen);
+  });
+  if (screenIndex < 0) screenIndex = galleryScreens.length - 1;
+
+  const currentScreen = galleryScreens[screenIndex];
+  const nextScreen = galleryScreens[screenIndex + 1];
+  const start = currentScreen ? documentTop(currentScreen) : 0;
+  const end = nextScreen ? documentTop(nextScreen) : start;
+  const progress = end > start
+    ? Math.min(1, Math.max(0, (scrollPosition - start) / (end - start)))
+    : 0;
+
+  const currentImage = galleryImages.find(
+    (image) => image.dataset.galleryImage === currentScreen?.dataset.galleryScreen,
+  );
+
+  galleryImages.forEach((image) => {
+    image.style.display = "none";
+    image.style.clipPath = "inset(0)";
+    if (image instanceof HTMLVideoElement && image !== currentImage) image.pause();
+  });
+
+  if (currentImage) {
+    currentImage.style.display = "block";
+    if (currentImage instanceof HTMLVideoElement && currentImage.paused) {
+      currentImage.play().catch(() => {});
+    }
+  }
+
+  const nextImage = galleryImages.find(
+    (image) => image.dataset.galleryImage === nextScreen?.dataset.galleryScreen,
+  );
+  if (nextImage && progress > 0) {
+    nextImage.style.display = "block";
+    nextImage.style.clipPath = `inset(${(1 - progress) * 100}% 0 0 0)`;
+  }
+}
+
+window.addEventListener("scroll", updateGalleryForScroll, { passive: true });
+window.addEventListener("resize", updateGalleryForScroll);
+updateGalleryForScroll();
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => sectionVisibility.set(entry.target.id, entry.intersectionRatio));
+    const activeId = [...sectionVisibility.entries()]
+      .filter(([, ratio]) => ratio > 0)
+      .sort((a, b) => b[1] - a[1])[0]?.[0];
+
+    if (!activeId) return;
+    sectionLinks.forEach((link) => {
+      if (link.hash === `#${activeId}`) link.setAttribute("aria-current", "step");
+      else link.removeAttribute("aria-current");
+    });
+  }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+
+  sectionLinks.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) sectionObserver.observe(section);
+  });
+}

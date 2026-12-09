@@ -2,90 +2,82 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, minimum-scale=1" />
-    <meta name="theme-color" content="#000000" />
-    <title>Armand Popa</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050505" />
+    <title>Armand Popa — Fuzz Panic Deluxe</title>
     <link rel="stylesheet" href="css/styles.css" />
     <script src="js/script.js" defer></script>
   </head>
   <body>
-    <div id="background" aria-hidden="true"></div>
-
-    <div id="container">
-      <div id="wrapper">
-        <main id="content">
-          <nav id="nav" aria-label="Main navigation">
-            <a href="https://shop.overground.ro/collections/armand-popa" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>Shop</span></a>
-            <a href="#tour" data-popup="tour"><span>Tour</span></a>
-            <a href="#" class="is-disabled" aria-disabled="true" tabindex="-1"><span>Sign Up</span></a>
-            <a href="#" class="is-disabled" aria-disabled="true" tabindex="-1"><span>Music</span></a>
-          </nav>
-          <a id="logo" href="#" aria-label="Armand Popa home"><img src="assets/images/armand-popa-logo.png" alt="Armand Popa" /></a>
-        </main>
-
-        <section id="presave" aria-label="Latest release">
-          <strong class="title">Fuzz Panic Deluxe</strong>
-          <span>Out Now</span>
-          <a href="https://open.spotify.com/artist/5wefEmity2Po5dVnzYzvCE" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta2 small-text">Listen</a>
-        </section>
-      </div>
-
-      <footer id="footer">
-        © <span id="year"></span> Armand Popa<br />
-        <a href="#terms">Terms and Conditions</a>|
-        <a href="#privacy">Privacy Policy</a>|
-        <a href="#privacy">How We Use Your Data</a>|
-        <a href="#privacy">Do Not Sell My Personal Information</a>|
-        <a href="#privacy">Your California Privacy Rights</a>|
-        <a href="mailto:hello@armandpopa.com">Send Feedback</a>
-      </footer>
+    <div class="scroll-gallery" aria-hidden="true">
+      <video src="assets/images/puma_gif_site.mp4" data-gallery-image="release" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
+      <img src="assets/images/stores.jpg" data-gallery-image="stores" alt="" />
+      <img src="assets/images/22 - 0881 Naluca.jpg" data-gallery-image="live" alt="" />
     </div>
 
-    <section id="music" class="page" aria-label="Music">
-      <button class="underlay" type="button" aria-label="Close music"></button>
-      <div class="popup music-popup">
-        <a href="https://open.spotify.com/artist/5wefEmity2Po5dVnzYzvCE" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta x-large helveticaBlack">Listen to Fuzz Panic Deluxe</a>
-        <div class="music-cover" aria-label="Fuzz Panic Deluxe">
-          <span>Fuzz Panic<br />Deluxe</span>
+    <header class="site-header">
+      <a class="wordmark" href="#home">Armand Popa</a>
+      <nav aria-label="Main navigation">
+        <a href="#store">Shop</a>
+        <a href="#live">Live dates</a>
+        <button type="button" data-newsletter-open>Newsletter</button>
+      </nav>
+    </header>
+
+    <nav class="section-nav" aria-label="Page sections">
+      <a href="#home" aria-label="Latest release" aria-current="step"></a>
+      <a href="#store" aria-label="Stores"></a>
+      <a href="#live" aria-label="Live dates"></a>
+    </nav>
+
+    <main class="page-content">
+      <section id="home" class="hero" data-gallery-screen="release" aria-labelledby="release-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Latest release</p>
+          <h1 id="release-title">Fuzz Panic Deluxe</h1>
+          <p class="release-state">Out now</p>
+          <a class="listen-button" href="https://open.spotify.com/artist/5wefEmity2Po5dVnzYzvCE" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Listen</a>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="tour" class="page" aria-label="Tour dates">
-      <button class="underlay" type="button" aria-label="Close tour dates"></button>
-      <div class="popup center-align">
-        <h2 class="helveticaBlack">Armand Popa Tour</h2>
-        <a class="bit-widget-initializer" aria-label="Upcoming Armand Popa concerts" data-artist-name="ID_15656466" data-display-past-dates="false" data-display-local-dates="true" data-display-limit="10" data-display-start-time="true" data-display-lineup="false" data-display-play-my-city="false" data-background-color="rgba(242,242,242,1)" data-separator-color="rgba(0,0,0,0.16)" data-text-color="rgba(0,0,0,1)" data-link-color="#e45b4b" data-link-text-color="#000000" data-font="Arial" data-auto-style="false"></a>
-      </div>
-    </section>
+      <section id="store" class="store-section" data-gallery-screen="stores" aria-labelledby="store-title">
+        <div class="store-content">
+          <h2 id="store-title">Stores</h2>
+          <a class="store-link" href="https://shop.overground.ro/collections/armand-popa" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Shop now ↗</a>
+        </div>
+      </section>
 
-    <section id="signup" class="page" aria-label="Sign up">
-      <button class="underlay" type="button" aria-label="Close sign up"></button>
-      <div class="popup space-evenly">
-        <h2 class="helveticaBlack">Sign Up</h2>
-        <div id="form-div">
-          <div id="thankyou">Thank You</div>
-          <form id="signup-form">
-            <div class="form-group">
-              <label class="sr-only" for="email">Email Address</label>
-              <input id="email" name="email" type="email" placeholder="Email Address" required />
-            </div>
-            <div class="form-group">
-              <label class="sr-only" for="country">Country</label>
-              <select id="country" name="country" required>
-                <option value="">Select Your Country/Region</option>
-                <option>Romania</option><option>United States</option><option>United Kingdom</option><option>Australia</option><option>Canada</option><option>France</option><option>Germany</option><option>Other</option>
-              </select>
-            </div>
-            <p class="legal">By submitting, you agree to receive email communications from Armand Popa.</p>
-            <button type="submit" id="submit">Submit</button>
-          </form>
-          <div class="external">
-            <a href="https://www.instagram.com/armandpopa/" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta2">Instagram</a>
-            <a href="https://www.youtube.com/@armandpopa13" target="_blank" rel="noreferrer" referrerpolicy="no-referrer" class="cta2 small-text">YouTube</a>
+      <section id="live" class="live-section" data-gallery-screen="live" aria-labelledby="live-title">
+        <div class="live-list">
+          <div class="live-heading">
+            <h2 id="live-title">Live dates 2027</h2>
           </div>
+          <a class="bit-widget-initializer" aria-label="Upcoming Armand Popa concerts" data-artist-name="id_15656466" data-display-past-dates="false" data-display-local-dates="true" data-display-limit="10" data-display-start-time="true" data-display-lineup="false" data-display-play-my-city="false" data-background-color="rgba(0,0,0,0)" data-separator-color="rgba(242,47,61,0.24)" data-text-color="rgba(242,47,61,1)" data-link-color="#f22f3d" data-link-text-color="#050505" data-font="Arial" data-auto-style="false"></a>
+          <script charset="utf-8" src="https://widgetv3.bandsintown.com/main.min.js"></script>
+          <a class="bandsintown-link" href="https://www.bandsintown.com/a/15656466" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Bandsintown ↗</a>
         </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span id="year"></span> Armand Popa</span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/armandpopa/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://www.youtube.com/@armandpopa13" target="_blank" rel="noopener noreferrer">YouTube</a>
       </div>
-    </section>
+    </footer>
+
+    <dialog id="newsletter-modal" aria-labelledby="newsletter-title" aria-describedby="newsletter-note">
+      <button class="close-button" type="button" aria-label="Close newsletter" data-newsletter-close>×</button>
+      <p class="eyebrow">Armand Popa</p>
+      <h2 id="newsletter-title">Newsletter</h2>
+      <p id="newsletter-note">News about music and upcoming shows.</p>
+      <div class="newsletter-form" aria-describedby="newsletter-status">
+        <label class="sr-only" for="newsletter-email">Email address</label>
+        <input id="newsletter-email" type="email" placeholder="Email address" disabled />
+        <button type="button" disabled>Coming soon</button>
+      </div>
+      <p id="newsletter-status" class="status-note">Sign-up is not active yet. No email addresses are collected.</p>
+    </dialog>
   </body>
 </html>
