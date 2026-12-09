@@ -1,6 +1,6 @@
 :root { color-scheme: dark; --black: #050505; --red: #f22f3d; --red-dim: #b51f2b; --sans: Arial, Helvetica, sans-serif; --condensed: Impact, "Arial Narrow", sans-serif; }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 0; scroll-snap-type: y proximity; background: var(--black); }
+html { scroll-behavior: smooth; scroll-padding-top: 0; background: var(--black); }
 body { margin: 0; color: var(--red); background: var(--black); font: 16px/1.45 var(--sans); }
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; }
@@ -25,7 +25,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .section-nav a:hover { opacity: 1; transform: scale(1.15); }
 .section-nav a[aria-current="step"] { background: var(--red); opacity: 1; }
 
-.hero, .store-section, .live-section { scroll-snap-align: start; scroll-snap-stop: always; }
 .hero { position: relative; display: grid; width: 100%; height: 100svh; min-height: 100svh; overflow: hidden; place-items: center; background: transparent; isolation: isolate; }
 .hero-copy { position: absolute; z-index: 1; bottom: clamp(48px, 9vh, 110px); left: clamp(22px, 7vw, 110px); width: min(80vw, 980px); text-align: left; }
 .eyebrow { margin: 0 0 12px; color: var(--red); font: 700 12px/1 var(--condensed); letter-spacing: .2em; text-transform: uppercase; }
@@ -44,10 +43,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .live-heading .eyebrow { margin-bottom: 18px; }
 .live-heading h2 { margin: 0; color: var(--red); font: 900 clamp(44px, 8vw, 108px)/.86 var(--condensed); letter-spacing: .02em; text-shadow: 0 2px 22px rgb(0 0 0 / 90%); text-transform: uppercase; }
 .live-list { display: grid; min-height: 50svh; align-content: center; width: 100%; margin: 0; padding: clamp(24px, 4vw, 48px) 20px; color: var(--red); background: transparent; text-align: center; text-shadow: 0 1px 5px rgb(0 0 0 / 90%); }
-.live-details { width: min(920px, 92vw); margin: 0 auto; padding: clamp(18px, 3vw, 34px); border: 0; background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; text-shadow: 0 1px 5px rgb(0 0 0 / 90%); }
-.bit-widget-initializer { display: block; width: 100%; min-width: 0; color: var(--red); text-align: center; }
-.bandsintown-link { display: inline-block; margin-top: 22px; padding-bottom: 4px; border-bottom: 1px solid var(--red); color: var(--red); font: 700 11px/1 var(--condensed); letter-spacing: .16em; text-transform: uppercase; }
-.bandsintown-link:hover { color: #fff; border-color: #fff; }
+.show-list { display: grid; width: min(920px, 92vw); margin: 0 auto; padding: 0; list-style: none; }
+.show-list li { display: grid; grid-template-columns: minmax(150px, .7fr) 1.3fr auto; gap: 20px; align-items: baseline; padding: 18px 10px; border-bottom: 1px solid rgb(242 47 61 / 45%); color: var(--red); font: 700 clamp(16px, 2vw, 22px)/1.2 var(--condensed); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
+.show-list li:first-child { border-top: 1px solid rgb(242 47 61 / 45%); }
+.show-list time { white-space: nowrap; }
+.show-ticket { justify-self: end; padding-bottom: 3px; border-bottom: 1px solid var(--red); color: var(--red); font-size: .82em; white-space: nowrap; }
+.show-ticket:hover { color: #fff; border-color: #fff; }
+.show-empty { margin: 0; color: var(--red); font: 700 clamp(17px, 2vw, 22px)/1.2 var(--condensed); letter-spacing: .08em; text-transform: uppercase; }
 
 .site-footer { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; padding: 18px clamp(22px, 5vw, 78px); color: var(--red); background: var(--black); font: 700 10px/1.2 var(--condensed); letter-spacing: .14em; text-transform: uppercase; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
@@ -76,6 +78,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   .store-section { min-height: 100svh; }
   .store-section h2 { font-size: clamp(62px, 16vw, 110px); }
   .live-list { width: 100%; min-height: 50svh; padding: 24px 16px; }
+  .show-list li { grid-template-columns: 1fr; gap: 6px; padding: 16px 4px; text-align: center; }
+  .show-ticket { justify-self: center; margin-top: 4px; }
   .site-footer { align-items: flex-start; flex-direction: column; padding: 22px; }
   .newsletter-form { grid-template-columns: 1fr; }
   .newsletter-form button { min-height: 42px; }

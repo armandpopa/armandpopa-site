@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#050505" />
     <title>Armand Popa — Fuzz Panic Deluxe</title>
     <link rel="stylesheet" href="css/styles.css?v=release-zoom-2" />
+    <script src="js/bandsintown-config.js" defer></script>
     <script src="js/script.js" defer></script>
   </head>
   <body>
@@ -52,11 +53,8 @@
           <h2 id="live-title">Upcoming Shows</h2>
         </div>
         <div class="live-list">
-          <div class="live-details">
-            <a class="bit-widget-initializer" aria-label="Upcoming Armand Popa concerts" data-artist-name="id_15656466" data-display-past-dates="false" data-display-local-dates="true" data-display-limit="10" data-display-start-time="true" data-display-lineup="false" data-display-play-my-city="false" data-background-color="rgba(0,0,0,0)" data-separator-color="rgba(242,47,61,0.4)" data-text-color="rgba(255,255,255,1)" data-link-color="#f22f3d" data-link-text-color="#050505" data-font="Arial" data-auto-style="false"></a>
-            <script charset="utf-8" src="https://widgetv3.bandsintown.com/main.min.js"></script>
-            <a class="bandsintown-link" href="https://www.bandsintown.com/a/15656466" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">Bandsintown ↗</a>
-          </div>
+          <ul class="show-list" id="show-list" aria-label="Upcoming shows"></ul>
+          <p class="show-empty" id="show-empty">No upcoming shows</p>
         </div>
       </section>
     </main>

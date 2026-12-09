@@ -42,6 +42,73 @@ function shouldShowNewsletter() {
 if (shouldShowNewsletter()) window.setTimeout(() => openNewsletter(), 900);
 document.querySelector("#year").textContent = new Date().getFullYear();
 
+const showList = document.querySelector("#show-list");
+const showEmpty = document.querySelector("#show-empty");
+
+function renderShows(events) {
+  showList.replaceChildren();
+
+  events.forEach((event) => {
+    const date = event.datetime?.slice(0, 10);
+    const name = event.title || event.venue?.name;
+    if (!date || !name) return;
+
+    const item = document.createElement("li");
+    const time = document.createElement("time");
+    const showName = document.createElement("span");
+    const [year, month, day] = date.split("-").map(Number);
+
+    time.dateTime = date;
+    time.textContent = new Intl.DateTimeFormat("en", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+      timeZone: "UTC",
+    }).format(new Date(Date.UTC(year, month - 1, day)));
+    showName.textContent = name;
+    item.append(time, showName);
+
+    const ticketOffer = event.offers?.find((offer) => offer.url && /ticket/i.test(offer.type || ""));
+    const ticketUrl = ticketOffer?.url;
+    if (ticketUrl) {
+      const tickets = document.createElement("a");
+      tickets.className = "show-ticket";
+      tickets.href = ticketUrl;
+      tickets.target = "_blank";
+      tickets.rel = "noopener noreferrer";
+      tickets.textContent = "Tickets";
+      item.append(tickets);
+    }
+
+    showList.append(item);
+  });
+
+  showEmpty.hidden = showList.childElementCount > 0;
+}
+
+async function loadUpcomingShows() {
+  if (!window.BANDSINTOWN_APP_ID) {
+    showEmpty.textContent = "Shows unavailable";
+    return;
+  }
+
+  try {
+    const endpoint = new URL("https://rest.bandsintown.com/artists/id_15656466/events");
+    endpoint.searchParams.set("app_id", window.BANDSINTOWN_APP_ID);
+    endpoint.searchParams.set("date", "upcoming");
+    const response = await fetch(endpoint);
+    if (!response.ok) throw new Error("Show data request failed");
+
+    const events = await response.json();
+    if (!Array.isArray(events)) throw new Error("Show data was invalid");
+    renderShows(events);
+  } catch {
+    showEmpty.textContent = "Shows unavailable";
+  }
+}
+
+loadUpcomingShows();
+
 const sectionLinks = [...document.querySelectorAll(".section-nav a")];
 const sectionVisibility = new Map();
 const galleryImages = [...document.querySelectorAll("[data-gallery-image]")];
