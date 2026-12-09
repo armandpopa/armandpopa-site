@@ -9,7 +9,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 
 .scroll-gallery { position: fixed; z-index: 0; inset: 0; overflow: hidden; background: var(--black); pointer-events: none; }
 .scroll-gallery img, .scroll-gallery video { position: absolute; inset: 0; display: none; width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.scroll-gallery video[data-gallery-image="release"] { transform: scale(1.34); }
+.scroll-gallery video[data-gallery-image="release"] { inset: -17% auto auto -17%; width: 134%; height: 134%; }
 .page-content, .site-footer { position: relative; z-index: 1; }
 
 .site-header { position: absolute; z-index: 5; top: 0; left: 0; display: flex; width: 100%; min-height: 82px; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(22px, 5vw, 78px); color: var(--red); }
