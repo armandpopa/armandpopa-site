@@ -47,8 +47,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .show-list li { display: grid; grid-template-columns: minmax(150px, .7fr) 1.3fr auto; gap: 20px; align-items: baseline; padding: 18px 10px; border-bottom: 1px solid rgb(242 47 61 / 45%); color: var(--red); font: 700 clamp(16px, 2vw, 22px)/1.2 var(--condensed); letter-spacing: .06em; text-align: left; text-transform: uppercase; }
 .show-list li:first-child { border-top: 1px solid rgb(242 47 61 / 45%); }
 .show-list time { white-space: nowrap; }
-.show-ticket { justify-self: end; padding-bottom: 3px; border-bottom: 1px solid var(--red); color: var(--red); font-size: .82em; white-space: nowrap; }
-.show-ticket:hover { color: #fff; border-color: #fff; }
+.show-ticket { display: inline-flex; min-height: 38px; align-items: center; justify-self: end; padding: 7px 14px; border: 2px solid var(--red); border-radius: 999px; color: var(--red); font-size: .82em; white-space: nowrap; }
+.show-ticket:hover { border-color: var(--red); color: var(--black); background: var(--red); }
 .show-empty { margin: 0; color: var(--red); font: 700 clamp(17px, 2vw, 22px)/1.2 var(--condensed); letter-spacing: .08em; text-transform: uppercase; }
 
 .site-footer { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; padding: 18px clamp(22px, 5vw, 78px); color: var(--red); background: var(--black); font: 700 10px/1.2 var(--condensed); letter-spacing: .14em; text-transform: uppercase; }

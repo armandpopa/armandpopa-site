@@ -68,16 +68,18 @@ function renderShows(events) {
     showName.textContent = name;
     item.append(time, showName);
 
-    const ticketOffer = event.offers?.find((offer) => offer.url && /ticket/i.test(offer.type || ""));
-    const ticketUrl = ticketOffer?.url;
-    if (ticketUrl) {
-      const tickets = document.createElement("a");
-      tickets.className = "show-ticket";
-      tickets.href = ticketUrl;
-      tickets.target = "_blank";
-      tickets.rel = "noopener noreferrer";
-      tickets.textContent = "Tickets";
-      item.append(tickets);
+    const offers = Array.isArray(event.offers) ? event.offers : [];
+    const ticketOffer = offers.find((offer) => offer.url && /ticket/i.test(offer.type || ""))
+      || offers.find((offer) => offer.url);
+    const actionUrl = ticketOffer?.url || event.url;
+    if (actionUrl) {
+      const eventLink = document.createElement("a");
+      eventLink.className = "show-ticket";
+      eventLink.href = actionUrl;
+      eventLink.target = "_blank";
+      eventLink.rel = "noopener noreferrer";
+      eventLink.textContent = ticketOffer ? "Tickets" : "Event";
+      item.append(eventLink);
     }
 
     showList.append(item);
