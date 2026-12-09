@@ -58,19 +58,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 .footer-links a:hover { color: #fff; }
 
-#newsletter-modal { position: fixed; width: min(92vw, 520px); max-width: 520px; max-height: 90vh; padding: clamp(26px, 5vw, 46px); overflow: auto; border: 1px solid var(--red); color: var(--red); background: var(--black); box-shadow: 0 24px 80px rgb(0 0 0 / 60%); }
-#newsletter-modal::backdrop { background: rgb(0 0 0 / 82%); }
-#newsletter-modal[open] { display: block; }
-#newsletter-modal h2 { margin: 0; color: var(--red); font: 900 clamp(42px, 8vw, 64px)/.9 var(--condensed); letter-spacing: .02em; text-transform: uppercase; }
-#newsletter-note { margin: 18px 0 22px; color: var(--red); font-size: 14px; }
-.newsletter-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; border: 1px solid var(--red-dim); }
-.newsletter-form input { width: 100%; min-width: 0; padding: 13px; border: 0; color: var(--red); background: var(--black); font-size: 13px; }
-.newsletter-form input::placeholder { color: var(--red-dim); opacity: 1; }
-.newsletter-form button { padding: 0 14px; border: 0; color: var(--black); background: var(--red); font: 700 10px/1 var(--condensed); letter-spacing: .1em; text-transform: uppercase; cursor: not-allowed; }
-.status-note { margin: 10px 0 0; color: #d33a43; font-size: 11px; }
-.close-button { position: absolute; top: 10px; right: 12px; width: 36px; height: 36px; padding: 0; border: 1px solid var(--red); border-radius: 50%; color: var(--red); background: var(--black); font-size: 24px; line-height: 1; cursor: pointer; }
-.close-button:hover { color: var(--black); background: var(--red); }
-
 @media (max-width: 700px) {
   .site-header { min-height: 68px; padding: 16px 18px; }
   .site-header nav { gap: 16px; }
@@ -84,8 +71,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   .show-list li { grid-template-columns: 1fr; gap: 6px; padding: 16px 4px; text-align: center; }
   .show-ticket { justify-self: center; margin-top: 4px; }
   .site-footer { align-items: flex-start; flex-direction: column; padding: 22px; }
-  .newsletter-form { grid-template-columns: 1fr; }
-  .newsletter-form button { min-height: 42px; }
 }
 
 @media (max-width: 410px) {
