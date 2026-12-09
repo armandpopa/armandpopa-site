@@ -1,25 +1,11 @@
 const newsletterDialog = document.querySelector("#newsletter-modal");
 const newsletterClose = newsletterDialog.querySelector("[data-newsletter-close]");
-const emailOctopusForm = document.querySelector("#emailoctopus-form");
-let emailOctopusLoaded = false;
 let newsletterTrigger = null;
-
-function loadEmailOctopusForm() {
-  if (emailOctopusLoaded) return;
-  emailOctopusLoaded = true;
-
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = "https://eomail5.com/form/fbe8cbe4-f419-11f1-bac1-457879d03393.js";
-  script.dataset.form = "fbe8cbe4-f419-11f1-bac1-457879d03393";
-  emailOctopusForm.append(script);
-}
 
 function openNewsletter(trigger = null) {
   if (newsletterDialog.open) return;
   newsletterTrigger = trigger;
   newsletterDialog.showModal();
-  loadEmailOctopusForm();
   newsletterClose.focus();
 }
 
@@ -32,25 +18,21 @@ document.querySelectorAll("[data-newsletter-open]").forEach((button) => {
 });
 
 newsletterClose.addEventListener("click", closeNewsletter);
+newsletterDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  closeNewsletter();
+});
 newsletterDialog.addEventListener("click", (event) => {
   if (event.target === newsletterDialog) closeNewsletter();
 });
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && newsletterDialog.open) closeNewsletter();
+});
 newsletterDialog.addEventListener("close", () => {
-  try {
-    sessionStorage.setItem("armand-pop-newsletter-dismissed", "1");
-  } catch {
-    // The popup still works if browser storage is unavailable.
-  }
   if (newsletterTrigger?.isConnected) newsletterTrigger.focus();
 });
 
-let newsletterDismissed = false;
-try {
-  newsletterDismissed = sessionStorage.getItem("armand-pop-newsletter-dismissed") === "1";
-} catch {
-  // Show the popup when browser storage is unavailable.
-}
-if (!newsletterDismissed) window.setTimeout(() => openNewsletter(), 900);
+window.setTimeout(() => openNewsletter(), 900);
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 

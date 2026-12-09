@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
     <title>Armand Popa — Fuzz Panic Deluxe</title>
-    <link rel="stylesheet" href="css/styles.css?v=emailoctopus-popup-v2" />
+    <link rel="stylesheet" href="css/styles.css?v=emailoctopus-popup-v5" />
     <script src="js/bandsintown-config.js" defer></script>
-    <script src="js/script.js" defer></script>
+    <script src="js/script.js?v=emailoctopus-popup-v5" defer></script>
   </head>
   <body>
     <div class="scroll-gallery" aria-hidden="true">
@@ -81,8 +81,12 @@
     </footer>
 
     <dialog id="newsletter-modal" aria-label="Newsletter signup">
-      <button class="newsletter-close" type="button" aria-label="Close newsletter" data-newsletter-close>×</button>
-      <div id="emailoctopus-form"></div>
+      <div class="newsletter-popup-content">
+        <button class="newsletter-close" type="button" aria-label="Close newsletter" data-newsletter-close>×</button>
+        <div id="emailoctopus-form">
+          <script async src="https://eomail5.com/form/fbe8cbe4-f419-11f1-bac1-457879d03393.js" data-form="fbe8cbe4-f419-11f1-bac1-457879d03393"></script>
+        </div>
+      </div>
     </dialog>
   </body>
 </html>
