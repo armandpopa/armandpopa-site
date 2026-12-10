@@ -32,6 +32,24 @@ newsletterDialog.addEventListener("close", () => {
   if (newsletterTrigger?.isConnected) newsletterTrigger.focus();
 });
 
+const contactDialog = document.querySelector("#contact-dialog");
+const contactTrigger = document.querySelector("[data-contact-open]");
+const contactClose = contactDialog.querySelector("[data-contact-close]");
+
+contactTrigger.addEventListener("click", () => {
+  contactDialog.showModal();
+  contactClose.focus();
+});
+contactClose.addEventListener("click", () => contactDialog.close());
+contactDialog.addEventListener("cancel", (event) => {
+  event.preventDefault();
+  contactDialog.close();
+});
+contactDialog.addEventListener("click", (event) => {
+  if (event.target === contactDialog) contactDialog.close();
+});
+contactDialog.addEventListener("close", () => contactTrigger.focus());
+
 window.setTimeout(() => openNewsletter(), 900);
 
 document.querySelector("#year").textContent = new Date().getFullYear();
@@ -190,6 +208,13 @@ function renderGalleryForScroll() {
   const progress = end > start
     ? Math.min(1, Math.max(0, (scrollPosition - start) / (end - start)))
     : 0;
+
+  sectionLinks.forEach((link, index) => {
+    let fill = 0;
+    if (index === screenIndex) fill = nextScreen ? 1 - progress : 1;
+    if (nextScreen && index === screenIndex + 1) fill = progress;
+    link.style.setProperty("--fill", fill.toFixed(3));
+  });
 
   const currentImage = galleryImageByKey.get(currentScreen?.dataset.galleryScreen);
   const nextImage = galleryImageByKey.get(nextScreen?.dataset.galleryScreen);

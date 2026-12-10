@@ -27,10 +27,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .site-header nav .social-link:hover { color: #fff; transform: translateY(-2px); }
 .social-link svg { display: block; width: 17px; height: 17px; }
 
-.section-nav { position: fixed; z-index: 8; top: 50%; right: clamp(16px, 2.4vw, 36px); display: grid; gap: 16px; transform: translateY(-50%); }
-.section-nav a { display: block; width: 14px; height: 14px; border: 2px solid var(--red); border-radius: 50%; background: transparent; opacity: .58; transition: background 180ms ease, opacity 180ms ease, transform 180ms ease; }
+.section-nav { position: fixed; z-index: 8; top: 50%; right: clamp(16px, 2.4vw, 36px); display: grid; gap: 14px; transform: translateY(-50%); }
+.section-nav a { position: relative; display: block; width: 11px; height: 11px; border: 1.5px solid var(--red); border-radius: 50%; background: transparent; opacity: .68; transition: opacity 180ms ease, transform 180ms ease; }
+.section-nav a::before { position: absolute; inset: 0; border-radius: 50%; background: var(--red); content: ""; transform: scale(var(--fill, 0)); transform-origin: center; }
 .section-nav a:hover { opacity: 1; transform: scale(1.15); }
-.section-nav a[aria-current="step"] { background: var(--red); opacity: 1; }
+.section-nav a[aria-current="step"] { opacity: 1; }
 
 .hero { position: relative; display: grid; width: 100%; height: 100svh; min-height: 100svh; overflow: hidden; place-items: center; background: transparent; isolation: isolate; }
 .hero-copy { position: absolute; z-index: 1; bottom: clamp(48px, 9vh, 110px); left: clamp(22px, 7vw, 110px); width: min(80vw, 980px); text-align: left; }
@@ -60,7 +61,16 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 
 .site-footer { position: relative; z-index: 2; isolation: isolate; display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; padding: 18px clamp(22px, 5vw, 78px); color: var(--red); background-color: var(--black); font: 700 10px/1.2 var(--condensed); letter-spacing: .14em; text-transform: uppercase; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
-.footer-links a:hover { color: #fff; }
+.footer-links a:hover, .footer-links button:hover { color: #fff; }
+.contact-trigger { padding: 0; border: 0; color: inherit; background: transparent; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+.contact-dialog { position: fixed; inset: 0; width: min(320px, calc(100vw - 36px)); margin: auto; padding: 34px 28px 28px; border: 1px solid var(--red); color: var(--red); background: var(--black); text-align: center; }
+.contact-dialog::backdrop { background: rgb(0 0 0 / 72%); }
+.contact-dialog[open] { display: grid; justify-items: center; gap: 14px; }
+.contact-dialog h2 { margin: 0 0 4px; font: 900 28px/1 var(--condensed); letter-spacing: .08em; text-transform: uppercase; }
+.contact-dialog > a { display: grid; min-height: 42px; width: 100%; place-items: center; border: 2px solid var(--red); border-radius: 999px; font: 700 16px/1 var(--condensed); letter-spacing: .12em; text-transform: uppercase; transition: color 150ms ease, background 150ms ease; }
+.contact-dialog > a:hover { color: var(--black); background: var(--red); }
+.contact-close { position: absolute; top: 8px; right: 10px; display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 1px solid var(--red); border-radius: 50%; color: var(--red); background: transparent; font-size: 22px; line-height: 1; cursor: pointer; }
+.contact-close:hover { color: var(--black); background: var(--red); }
 
 #newsletter-modal { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); overflow: auto; place-items: center; border: 0; color: var(--red); background: transparent; }
 #newsletter-modal::backdrop { background: rgb(0 0 0 / 82%); }
@@ -68,8 +78,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .newsletter-popup-content { position: relative; flex: 0 1 620px; width: min(620px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); margin: auto; overflow: auto; translate: none; }
 #emailoctopus-form { width: 100%; }
 #emailoctopus-form iframe { display: block; width: 100%; max-width: 100%; border: 0; }
+.newsletter-privacy-note { margin: 0 auto 12px; max-width: 580px; color: rgb(255 255 255 / 78%); font: 12px/1.5 var(--sans); text-align: center; }
+.newsletter-privacy-note a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.newsletter-privacy-note a:hover { color: #fff; }
 .newsletter-close { position: fixed; z-index: 2147483647; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); display: grid; width: 44px; height: 44px; place-items: center; padding: 0; border: 2px solid var(--red); border-radius: 50%; color: var(--red); background: var(--black); font-size: 28px; line-height: 1; cursor: pointer; pointer-events: auto; }
 .newsletter-close:hover { color: var(--black); background: var(--red); }
+
+.legal-page { display: flex; min-height: 100vh; min-height: 100svh; flex-direction: column; color: #f2eeee; background: var(--black); }
+.legal-header { position: relative; z-index: 1; display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 24px; padding: 18px clamp(22px, 5vw, 78px); color: var(--red); }
+.legal-home-link { font: 700 11px/1 var(--condensed); letter-spacing: .16em; text-transform: uppercase; }
+.legal-home-link:hover { color: #fff; }
+.privacy-content { width: min(820px, calc(100% - 44px)); margin: 0 auto; padding: clamp(36px, 7vw, 88px) 0 96px; }
+.privacy-content > .eyebrow { margin-bottom: 16px; }
+.privacy-content h1 { margin: 0; color: var(--red); font: 900 clamp(48px, 9vw, 88px)/.9 var(--condensed); letter-spacing: .02em; text-transform: uppercase; }
+.privacy-updated { margin: 18px 0 52px; color: rgb(255 255 255 / 68%); font-size: 14px; }
+.privacy-content section { margin: 0 0 38px; }
+.privacy-content h2 { margin: 0 0 12px; color: var(--red); font: 700 24px/1.05 var(--condensed); letter-spacing: .08em; text-transform: uppercase; }
+.privacy-content p, .privacy-content li { color: rgb(255 255 255 / 82%); font: 16px/1.7 var(--sans); }
+.privacy-content p { margin: 0 0 14px; }
+.privacy-content ul { display: grid; gap: 12px; margin: 0; padding-left: 22px; }
+.privacy-content strong { color: #fff; }
+.privacy-content a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+.privacy-content a:hover { color: #fff; }
+.legal-footer { margin-top: auto; }
 
 @media (max-width: 700px) {
   .site-header { min-height: 68px; padding: 16px 18px; }
@@ -84,6 +115,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
   .show-list li { grid-template-columns: 1fr; gap: 6px; padding: 16px 4px; text-align: center; }
   .show-ticket { justify-self: center; margin-top: 4px; }
   .site-footer { align-items: flex-start; flex-direction: column; padding: 22px 22px max(22px, env(safe-area-inset-bottom)); }
+  .legal-header { min-height: 68px; padding: 16px 18px; }
+  .privacy-content { width: calc(100% - 36px); padding: 40px 0 68px; }
+  .privacy-updated { margin-bottom: 38px; }
+  .privacy-content h2 { font-size: 21px; }
+  .privacy-content p, .privacy-content li { font-size: 15px; }
 }
 
 @media (max-width: 900px) {
