@@ -79,7 +79,9 @@ function renderShows(events) {
     showList.append(item);
   });
 
-  showEmpty.hidden = showList.childElementCount > 0;
+  const hasShows = showList.childElementCount > 0;
+  showEmpty.hidden = hasShows;
+  if (!hasShows) showEmpty.textContent = "No upcoming shows";
 }
 
 async function loadUpcomingShows() {
@@ -88,18 +90,22 @@ async function loadUpcomingShows() {
     return;
   }
 
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), 12000);
   try {
     const endpoint = new URL("https://rest.bandsintown.com/artists/id_15656466/events");
     endpoint.searchParams.set("app_id", window.BANDSINTOWN_APP_ID);
     endpoint.searchParams.set("date", "upcoming");
-    const response = await fetch(endpoint);
+    const response = await fetch(endpoint, { signal: controller.signal, cache: "no-store" });
     if (!response.ok) throw new Error("Show data request failed");
 
     const events = await response.json();
     if (!Array.isArray(events)) throw new Error("Show data was invalid");
     renderShows(events);
   } catch {
-    showEmpty.textContent = "Shows unavailable";
+    showEmpty.textContent = "Shows could not load. Please try again later.";
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 }
 
@@ -111,8 +117,64 @@ const galleryImages = [...document.querySelectorAll("[data-gallery-image]")];
 const galleryScreens = sectionLinks
   .map((link) => document.querySelector(link.hash))
   .filter(Boolean);
+const galleryImageByKey = new Map(
+  galleryImages.map((image) => [image.dataset.galleryImage, image]),
+);
+const releaseVideo = galleryImageByKey.get("release");
+const mobileVideoSource = window.matchMedia("(max-width: 900px)");
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+let activeGalleryImage = null;
+let upcomingGalleryImage = null;
+let activeGalleryVideo = null;
+let galleryFrame = 0;
 
-function updateGalleryForScroll() {
+function setVideoSource() {
+  if (!(releaseVideo instanceof HTMLVideoElement)) return;
+  const source = mobileVideoSource.matches
+    ? releaseVideo.dataset.mobileSrc
+    : releaseVideo.dataset.desktopSrc;
+  if (releaseVideo.getAttribute("src") === source || !source) return;
+
+  releaseVideo.muted = true;
+  releaseVideo.defaultMuted = true;
+  releaseVideo.playsInline = true;
+  releaseVideo.controls = false;
+  releaseVideo.setAttribute("webkit-playsinline", "");
+  releaseVideo.src = source;
+  releaseVideo.load();
+}
+
+setVideoSource();
+mobileVideoSource.addEventListener("change", setVideoSource);
+
+function playGalleryVideo(video) {
+  if (!video || !video.paused || video.dataset.playRequest === "pending" || document.visibilityState === "hidden") return;
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.dataset.playRequest = "pending";
+  video.play().then(() => {
+    delete video.dataset.playRequest;
+    delete video.dataset.autoplayBlocked;
+  }).catch(() => {
+    delete video.dataset.playRequest;
+    video.dataset.autoplayBlocked = "true";
+  });
+}
+
+if (releaseVideo instanceof HTMLVideoElement) {
+  releaseVideo.addEventListener("canplay", () => {
+    if (activeGalleryVideo === releaseVideo) playGalleryVideo(releaseVideo);
+  });
+}
+
+function decodeGalleryImage(image) {
+  if (!(image instanceof HTMLImageElement) || image.naturalWidth === 0) return;
+  image.decode?.().catch(() => {});
+}
+
+function renderGalleryForScroll() {
+  galleryFrame = 0;
   const scrollPosition = window.scrollY;
   const documentTop = (screen) => screen.getBoundingClientRect().top + scrollPosition;
   let screenIndex = galleryScreens.findIndex((screen, index) => {
@@ -129,34 +191,66 @@ function updateGalleryForScroll() {
     ? Math.min(1, Math.max(0, (scrollPosition - start) / (end - start)))
     : 0;
 
-  const currentImage = galleryImages.find(
-    (image) => image.dataset.galleryImage === currentScreen?.dataset.galleryScreen,
-  );
+  const currentImage = galleryImageByKey.get(currentScreen?.dataset.galleryScreen);
+  const nextImage = galleryImageByKey.get(nextScreen?.dataset.galleryScreen);
 
-  galleryImages.forEach((image) => {
-    image.style.display = "none";
-    image.style.clipPath = "inset(0)";
-    if (image instanceof HTMLVideoElement && image !== currentImage) image.pause();
-  });
+  if (currentImage !== activeGalleryImage) {
+    if (activeGalleryVideo && activeGalleryVideo !== currentImage) activeGalleryVideo.pause();
+    galleryImages.forEach((image) => {
+      image.style.display = "none";
+      image.style.clipPath = "inset(0)";
+    });
+    activeGalleryImage = currentImage;
+    if (currentImage) {
+      currentImage.style.display = "block";
+      decodeGalleryImage(currentImage);
+    }
+    if (currentImage instanceof HTMLVideoElement) {
+      activeGalleryVideo = currentImage;
+      playGalleryVideo(currentImage);
+    } else {
+      activeGalleryVideo = null;
+    }
+    upcomingGalleryImage = null;
+  }
 
-  if (currentImage) {
-    currentImage.style.display = "block";
-    if (currentImage instanceof HTMLVideoElement && currentImage.paused) {
-      currentImage.play().catch(() => {});
+  if (nextImage !== upcomingGalleryImage) {
+    if (upcomingGalleryImage && upcomingGalleryImage !== activeGalleryImage) {
+      upcomingGalleryImage.style.display = "none";
+      upcomingGalleryImage.style.clipPath = "inset(0)";
+    }
+    upcomingGalleryImage = nextImage;
+    if (nextImage && nextImage !== activeGalleryImage) {
+      nextImage.style.display = "block";
+      nextImage.style.clipPath = "inset(100% 0 0 0)";
+      decodeGalleryImage(nextImage);
     }
   }
 
-  const nextImage = galleryImages.find(
-    (image) => image.dataset.galleryImage === nextScreen?.dataset.galleryScreen,
-  );
-  if (nextImage && progress > 0) {
-    nextImage.style.display = "block";
-    nextImage.style.clipPath = `inset(${(1 - progress) * 100}% 0 0 0)`;
+  if (nextImage && nextImage !== activeGalleryImage) {
+    nextImage.style.clipPath = reducedMotion.matches
+      ? "inset(100% 0 0 0)"
+      : `inset(${(1 - progress) * 100}% 0 0 0)`;
   }
 }
 
+function updateGalleryForScroll() {
+  if (!galleryFrame) galleryFrame = window.requestAnimationFrame(renderGalleryForScroll);
+}
+
 window.addEventListener("scroll", updateGalleryForScroll, { passive: true });
-window.addEventListener("resize", updateGalleryForScroll);
+window.addEventListener("resize", updateGalleryForScroll, { passive: true });
+window.visualViewport?.addEventListener("resize", updateGalleryForScroll, { passive: true });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && activeGalleryVideo) {
+    playGalleryVideo(activeGalleryVideo);
+  }
+});
+document.addEventListener("pointerdown", () => {
+  if (activeGalleryVideo?.dataset.autoplayBlocked === "true") {
+    playGalleryVideo(activeGalleryVideo);
+  }
+}, { passive: true });
 updateGalleryForScroll();
 
 if ("IntersectionObserver" in window) {

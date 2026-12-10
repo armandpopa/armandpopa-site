@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#050505" />
     <title>Armand Popa — Fuzz Panic Deluxe</title>
-    <link rel="stylesheet" href="css/styles.css?v=emailoctopus-popup-v5" />
+    <link rel="stylesheet" href="css/styles.css?v=mobile-optimization-v1" />
     <script src="js/bandsintown-config.js" defer></script>
-    <script src="js/script.js?v=emailoctopus-popup-v5" defer></script>
+    <script src="js/script.js?v=mobile-optimization-v1" defer></script>
   </head>
   <body>
     <div class="scroll-gallery" aria-hidden="true">
-      <video src="assets/images/puma_gif_site.mp4" data-gallery-image="release" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
-      <img src="assets/images/FuzzPanicMerch-3.jpg" data-gallery-image="stores" alt="" />
-      <img src="assets/images/live.jpeg" data-gallery-image="live" alt="" />
+      <video data-desktop-src="assets/images/puma_gif_site.mp4" data-mobile-src="assets/images/puma_gif_site-mobile.mp4" data-gallery-image="release" autoplay loop muted playsinline webkit-playsinline preload="auto" disablepictureinpicture aria-hidden="true"></video>
+      <img src="assets/images/FuzzPanicMerch-3.jpg" data-gallery-image="stores" alt="" loading="eager" decoding="async" fetchpriority="low" />
+      <img src="assets/images/live.jpeg" data-gallery-image="live" alt="" loading="eager" decoding="async" fetchpriority="low" />
     </div>
 
     <header class="site-header">
@@ -67,7 +67,7 @@
         </div>
         <div class="live-list">
           <ul class="show-list" id="show-list" aria-label="Upcoming shows"></ul>
-          <p class="show-empty" id="show-empty">No upcoming shows</p>
+          <p class="show-empty" id="show-empty" aria-live="polite">Loading upcoming shows…</p>
         </div>
       </section>
     </main>
