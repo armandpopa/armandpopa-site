@@ -1,11 +1,23 @@
 const newsletterDialog = document.querySelector("#newsletter-modal");
 const newsletterClose = newsletterDialog.querySelector("[data-newsletter-close]");
+const emailOctopusForm = document.querySelector("#emailoctopus-form");
 let newsletterTrigger = null;
+
+function loadEmailOctopusForm() {
+  if (emailOctopusForm.dataset.loaded) return;
+  emailOctopusForm.dataset.loaded = "true";
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = "https://eomail5.com/form/fbe8cbe4-f419-11f1-bac1-457879d03393.js";
+  script.dataset.form = "fbe8cbe4-f419-11f1-bac1-457879d03393";
+  emailOctopusForm.append(script);
+}
 
 function openNewsletter(trigger = null) {
   if (newsletterDialog.open) return;
   newsletterTrigger = trigger;
   newsletterDialog.showModal();
+  loadEmailOctopusForm();
   newsletterClose.focus();
 }
 
@@ -35,22 +47,49 @@ newsletterDialog.addEventListener("close", () => {
 const contactDialog = document.querySelector("#contact-dialog");
 const contactTrigger = document.querySelector("[data-contact-open]");
 const contactClose = contactDialog.querySelector("[data-contact-close]");
+let contactFocusReturn = null;
 
-contactTrigger.addEventListener("click", () => {
-  contactDialog.showModal();
+function openContact() {
+  contactFocusReturn = document.activeElement;
+  contactDialog.hidden = false;
+  document.body.classList.add("contact-open");
   contactClose.focus();
-});
-contactClose.addEventListener("click", () => contactDialog.close());
-contactDialog.addEventListener("cancel", (event) => {
-  event.preventDefault();
-  contactDialog.close();
+}
+
+function closeContact() {
+  if (contactDialog.hidden) return;
+  contactDialog.hidden = true;
+  document.body.classList.remove("contact-open");
+  if (contactFocusReturn?.isConnected) contactFocusReturn.focus();
+}
+
+contactTrigger.addEventListener("click", openContact);
+contactClose.addEventListener("click", closeContact);
+contactDialog.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", closeContact);
 });
 contactDialog.addEventListener("click", (event) => {
-  if (event.target === contactDialog) contactDialog.close();
+  if (event.target === contactDialog) closeContact();
 });
-contactDialog.addEventListener("close", () => contactTrigger.focus());
-
-window.setTimeout(() => openNewsletter(), 900);
+document.addEventListener("keydown", (event) => {
+  if (contactDialog.hidden) return;
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeContact();
+    return;
+  }
+  if (event.key !== "Tab") return;
+  const focusable = [...contactDialog.querySelectorAll("button:not([disabled]), a[href]")];
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
+  }
+});
 
 document.querySelector("#year").textContent = new Date().getFullYear();
 

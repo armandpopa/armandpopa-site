@@ -63,12 +63,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .footer-links { display: flex; flex-wrap: wrap; gap: 20px; }
 .footer-links a:hover, .footer-links button:hover { color: #fff; }
 .contact-trigger { padding: 0; border: 0; color: inherit; background: transparent; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
-.contact-dialog { position: fixed; inset: 50% auto auto 50%; width: min(320px, calc(100vw - 36px)); max-height: calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); margin: 0; padding: 60px 24px 24px; overflow-y: auto; border: 1px solid var(--red); color: var(--red); background: var(--black); text-align: center; transform: translate(-50%, -50%); }
-.contact-dialog::backdrop { background: rgb(0 0 0 / 72%); }
-.contact-dialog[open] { display: grid; align-content: center; justify-items: center; gap: 14px; }
+.contact-dialog[hidden] { display: none; }
+.contact-dialog { position: fixed; z-index: 10000; inset: 0; display: grid; width: 100%; height: 100%; height: 100dvh; place-items: center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: rgb(0 0 0 / 72%); }
+.contact-open { overflow: hidden; }
+.contact-dialog-panel { position: relative; display: grid; width: min(360px, 100%); max-height: 100%; align-content: center; justify-items: center; gap: 14px; overflow-y: auto; padding: 60px 24px 24px; border: 1px solid var(--red); color: var(--red); background: var(--black); text-align: center; }
 .contact-dialog h2 { margin: 0 0 4px; font: 900 28px/1 var(--condensed); letter-spacing: .08em; text-transform: uppercase; }
-.contact-dialog > a { display: grid; min-height: 42px; width: 100%; place-items: center; border: 2px solid var(--red); border-radius: 999px; font: 700 16px/1 var(--condensed); letter-spacing: .12em; text-transform: uppercase; transition: color 150ms ease, background 150ms ease; }
-.contact-dialog > a:hover { color: var(--black); background: var(--red); }
+.contact-dialog-panel > a { display: grid; min-height: 48px; width: 100%; place-items: center; border: 2px solid var(--red); border-radius: 999px; font: 700 16px/1 var(--condensed); letter-spacing: .12em; text-transform: uppercase; transition: color 150ms ease, background 150ms ease; }
+.contact-dialog-panel > a:hover { color: var(--black); background: var(--red); }
 .contact-close { position: absolute; top: 8px; right: 10px; display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 1px solid var(--red); border-radius: 50%; color: var(--red); background: transparent; font-size: 22px; line-height: 1; cursor: pointer; }
 .contact-close:hover { color: var(--black); background: var(--red); }
 
